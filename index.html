@@ -4,11 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>1 Year of Us ❤️ March 1</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,500;1,600&family=Playfair+Display:ital,wght@0,600;0,700;1,500&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
   <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Poppins', sans-serif; }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, sans-serif; }
     body {
       background: #0D0408;
       color: #FFF0F5;
@@ -48,10 +45,19 @@
       filter: drop-shadow(0 0 6px rgba(253, 164, 175, 0.6));
     }
 
+    /* Subtle Tap Sparkle */
+    .tap-spark {
+      position: fixed;
+      pointer-events: none;
+      z-index: 9998;
+      font-size: 14px;
+      animation: sparkPop 0.85s ease-out forwards;
+    }
+
     /* Crystal-Clear Romantic Typography Hierarchy */
     h1 {
-      font-family: 'Playfair Display', serif;
-      font-size: 1.95rem;
+      font-family: Georgia, 'Times New Roman', serif;
+      font-size: 1.9rem;
       font-weight: 700;
       color: #FFD1DC;
       margin-bottom: 8px;
@@ -60,16 +66,17 @@
       line-height: 1.25;
     }
     h2 {
-      font-family: 'Playfair Display', serif;
-      font-size: 1.42rem;
+      font-family: Georgia, 'Times New Roman', serif;
+      font-size: 1.38rem;
       font-weight: 700;
       color: #FBCFE8;
       margin-bottom: 12px;
       letter-spacing: 0.3px;
       text-shadow: 0 0 12px rgba(225, 29, 72, 0.45);
+      line-height: 1.35;
     }
     h3 {
-      font-family: 'Playfair Display', serif;
+      font-family: Georgia, 'Times New Roman', serif;
       font-size: 1.06rem;
       font-weight: 600;
       color: #FDA4AF;
@@ -87,6 +94,14 @@
       15% { opacity: 0.75; }
       85% { opacity: 0.55; }
       100% { transform: translateY(-112vh) rotate(360deg) scale(1.15); opacity: 0; }
+    }
+    @keyframes sparkPop {
+      0% { transform: translate(-50%, -50%) scale(0.5); opacity: 0.95; }
+      100% { transform: translate(-50%, -42px) scale(1.15); opacity: 0; }
+    }
+    @keyframes burstOut {
+      0% { transform: translate(-50%, -50%) scale(0.4); opacity: 1; }
+      100% { transform: translate(calc(-50% + var(--bx)), calc(-50% + var(--by))) scale(1.25); opacity: 0; }
     }
     @keyframes floatBtn {
       0%, 100% { transform: translateY(0px); box-shadow: 0 4px 18px rgba(225,29,72,0.55); }
@@ -122,9 +137,29 @@
       0%, 100% { transform: translateY(0px); box-shadow: 0 0 20px rgba(225, 29, 72, 0.6), 0 0 8px #F4C2C2; }
       50% { transform: translateY(-8px); box-shadow: 0 16px 36px rgba(225, 29, 72, 0.95), 0 0 16px #FDA4AF; }
     }
+    @keyframes photoTapPulse {
+      0% { transform: scale(1); }
+      40% { transform: scale(0.94); box-shadow: 0 0 32px rgba(253, 164, 175, 0.95), 0 0 16px #FFF; }
+      75% { transform: scale(1.03); }
+      100% { transform: scale(1); }
+    }
     @keyframes cardFlip {
       0% { transform: perspective(600px) rotateY(90deg) scale(0.95); opacity: 0.2; }
       100% { transform: perspective(600px) rotateY(0deg) scale(1); opacity: 1; }
+    }
+    @keyframes couponPop {
+      0% { transform: scale(1); }
+      40% { transform: scale(1.04); box-shadow: 0 0 24px rgba(16, 185, 129, 0.55); }
+      100% { transform: scale(1); }
+    }
+    @keyframes stampSlam {
+      0% { transform: scale(2.1) rotate(-14deg); opacity: 0; }
+      70% { transform: scale(0.94) rotate(-5deg); opacity: 1; }
+      100% { transform: scale(1) rotate(-4deg); opacity: 1; }
+    }
+    @keyframes royalGlow {
+      0%, 100% { box-shadow: 0 12px 35px rgba(225, 29, 72, 0.35), inset 0 0 24px rgba(253, 164, 175, 0.18); border-color: rgba(253, 164, 175, 0.55); }
+      50% { box-shadow: 0 16px 46px rgba(244, 63, 94, 0.72), inset 0 0 32px rgba(253, 164, 175, 0.35); border-color: #FFD1DC; }
     }
     @keyframes unlockCurtain {
       0% { opacity: 1; transform: scale(1); filter: blur(0px); }
@@ -164,7 +199,6 @@
     }
     .lock-badge {
       display: inline-block;
-      font-family: 'Poppins', sans-serif;
       font-size: 0.72rem;
       font-weight: 600;
       letter-spacing: 1.8px;
@@ -201,22 +235,29 @@
       animation: pulseLock 3s ease-in-out infinite;
     }
     .lock-title {
-      font-family: 'Playfair Display', serif;
-      font-size: 1.55rem;
+      font-family: Georgia, 'Times New Roman', serif;
+      font-size: 1.5rem;
       font-weight: 700;
       color: #FFD1DC;
-      margin-bottom: 6px;
+      margin-bottom: 4px;
       letter-spacing: 0.3px;
       text-shadow: 0 0 14px rgba(225, 29, 72, 0.8);
     }
-    .lock-sub {
-      font-family: 'Cormorant Garamond', serif;
+    .lock-whisper {
+      font-family: Georgia, 'Times New Roman', serif;
       font-style: italic;
-      font-size: 1.08rem;
-      font-weight: 500;
+      font-size: 1rem;
+      font-weight: 600;
+      color: #FDA4AF;
+      margin-bottom: 8px;
+    }
+    .lock-sub {
+      font-family: Georgia, 'Times New Roman', serif;
+      font-style: italic;
+      font-size: 0.96rem;
       color: #F3D5E0;
       margin-bottom: 14px;
-      line-height: 1.35;
+      line-height: 1.4;
     }
     #pass-input {
       background: rgba(20, 6, 13, 0.88);
@@ -226,7 +267,7 @@
       border: 1.5px solid #E11D48;
       border-radius: 14px;
       text-align: center;
-      margin: 6px 0 14px;
+      margin: 4px 0 14px;
       width: 215px;
       letter-spacing: 8px;
       font-weight: 600;
@@ -256,12 +297,31 @@
       transition: transform 0.2s ease, box-shadow 0.2s ease;
     }
     .btn:active { transform: scale(0.95); }
+    .hint-toggle {
+      display: inline-block;
+      margin-top: 14px;
+      font-size: 0.8rem;
+      color: rgba(253, 164, 175, 0.78);
+      background: none;
+      border: none;
+      cursor: pointer;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+    #hint-text {
+      display: none;
+      margin-top: 6px;
+      font-family: Georgia, 'Times New Roman', serif;
+      font-style: italic;
+      font-size: 0.95rem;
+      color: #FBCFE8;
+    }
     #error-msg {
       color: #FDA4AF;
-      font-family: 'Cormorant Garamond', serif;
+      font-family: Georgia, 'Times New Roman', serif;
       font-style: italic;
-      font-size: 1.05rem;
-      margin-top: 12px;
+      font-size: 0.98rem;
+      margin-top: 10px;
       display: none;
     }
 
@@ -309,18 +369,40 @@
     section.show { opacity: 1; transform: translateY(0); }
 
     .subtitle-italic {
-      font-family: 'Cormorant Garamond', serif;
+      font-family: Georgia, 'Times New Roman', serif;
       font-style: italic;
-      font-weight: 500;
       color: #FBCFE8;
-      font-size: 1.15rem;
+      font-size: 1.05rem;
     }
 
     .bear-gif { width: 155px; border-radius: 18px; border: 1.5px solid #FDA4AF; margin: 10px auto; display: block; box-shadow: 0 6px 18px rgba(225, 29, 72, 0.35); }
-    .ai-photo { width: 100%; max-width: 320px; border-radius: 20px; border: 2px solid #FDA4AF; margin: 16px auto; display: block; animation: floatPhoto 3.5s ease-in-out infinite; }
+    .ai-photo { width: 100%; max-width: 320px; border-radius: 20px; border: 2px solid #FDA4AF; margin: 16px auto; display: block; animation: floatPhoto 3.5s ease-in-out infinite; user-select: none; -webkit-user-select: none; }
+    .ai-photo.tap-bounce { animation: photoTapPulse 0.38s ease-out !important; }
+
+    /* Photo Tap Progress Pill */
+    .photo-wrap { position: relative; max-width: 320px; margin: 0 auto; }
+    #tap-pill {
+      display: none;
+      position: absolute;
+      bottom: 14px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: rgba(20, 6, 13, 0.88);
+      backdrop-filter: blur(8px);
+      border: 1px solid #FDA4AF;
+      color: #FFD1DC;
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 5px 14px;
+      border-radius: 20px;
+      white-space: nowrap;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.6);
+      pointer-events: none;
+    }
+
     .timer-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 14px; }
     .time-box { background: rgba(45, 15, 29, 0.85); padding: 10px 4px; border-radius: 14px; border: 1px solid rgba(244, 63, 94, 0.65); box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4); }
-    .time-box span { display: block; font-family: 'Playfair Display', serif; font-size: 1.4rem; font-weight: 700; color: #FDA4AF; }
+    .time-box span { display: block; font-family: Georgia, 'Times New Roman', serif; font-size: 1.38rem; font-weight: 700; color: #FDA4AF; }
     .time-box small { font-size: 0.75rem; color: #F3D5E0; text-transform: uppercase; letter-spacing: 0.5px; }
 
     /* Dual Time-Zone Bridge (India <-> Hong Kong) */
@@ -337,7 +419,7 @@
     }
     .tz-col { flex: 1; text-align: center; }
     .tz-label { font-size: 0.74rem; color: #FDA4AF; font-weight: 600; letter-spacing: 0.4px; }
-    .tz-time { font-family: 'Playfair Display', serif; font-size: 1.08rem; font-weight: 700; color: #FFF0F5; margin-top: 2px; }
+    .tz-time { font-family: Georgia, 'Times New Roman', serif; font-size: 1.05rem; font-weight: 700; color: #FFF0F5; margin-top: 2px; }
     .tz-bridge {
       display: flex;
       flex-direction: column;
@@ -365,15 +447,75 @@
     .card-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
     .flip-card { background: rgba(42, 15, 28, 0.85); border: 1px solid rgba(253, 164, 175, 0.45); border-radius: 16px; padding: 14px 10px; min-height: 150px; display: flex; flex-direction: column; align-items: center; justify-content: center; cursor: pointer; box-shadow: 0 6px 16px rgba(0, 0, 0, 0.45); user-select: none; }
     .card-front { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; }
-    .card-front b { font-family: 'Playfair Display', serif; font-size: 1rem; color: #FFD1DC; }
+    .card-front b { font-family: Georgia, 'Times New Roman', serif; font-size: 1rem; color: #FFD1DC; }
     .flip-card img { width: 65px; border-radius: 12px; }
     .card-back { display: none; font-size: 0.88rem; color: #FFF; line-height: 1.45; }
 
-    /* Coupons */
-    .coupon { background: rgba(42, 15, 28, 0.85); border: 1px dashed #FDA4AF; border-radius: 16px; padding: 13px; margin-bottom: 12px; display: flex; justify-content: space-between; align-items: center; text-align: left; }
-    .coupon b { font-family: 'Playfair Display', serif; font-size: 0.98rem; color: #FFD1DC; }
-    .coupon small { color: #F3D5E0; font-size: 0.82rem; }
-    .coupon button { background: linear-gradient(135deg, #E11D48, #BE123C); color: #FFF; border: none; padding: 8px 14px; border-radius: 12px; font-weight: 600; margin-left: 8px; cursor: pointer; white-space: nowrap; transition: background 0.3s ease; }
+    /* Upgraded Ticket Coupons with Notches & Stamp Animation */
+    .coupon {
+      position: relative;
+      background: linear-gradient(135deg, rgba(46, 16, 30, 0.92), rgba(28, 9, 18, 0.92));
+      border: 1.5px dashed #FDA4AF;
+      border-radius: 16px;
+      padding: 14px 15px;
+      margin-bottom: 13px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      text-align: left;
+      overflow: hidden;
+      transition: border-color 0.35s ease, background 0.35s ease;
+    }
+    .coupon::before, .coupon::after {
+      content: '';
+      position: absolute;
+      width: 16px;
+      height: 16px;
+      background: #1C0811;
+      border: 1px solid rgba(253, 164, 175, 0.35);
+      border-radius: 50%;
+      top: 50%;
+      transform: translateY(-50%);
+    }
+    .coupon::before { left: -9px; }
+    .coupon::after { right: -9px; }
+    .coupon.claimed {
+      border-style: solid;
+      border-color: rgba(16, 185, 129, 0.7);
+      background: linear-gradient(135deg, rgba(16, 65, 48, 0.55), rgba(22, 10, 18, 0.9));
+      animation: couponPop 0.45s ease-out;
+    }
+    .coupon b { font-family: Georgia, 'Times New Roman', serif; font-size: 0.98rem; color: #FFD1DC; }
+    .coupon small { color: #F3D5E0; font-size: 0.82rem; display: block; margin-top: 2px; }
+    .coupon button {
+      background: linear-gradient(135deg, #E11D48, #BE123C);
+      color: #FFF;
+      border: none;
+      padding: 8px 14px;
+      border-radius: 12px;
+      font-weight: 600;
+      margin-left: 10px;
+      cursor: pointer;
+      white-space: nowrap;
+      box-shadow: 0 4px 12px rgba(225, 29, 72, 0.45);
+      transition: transform 0.2s ease, background 0.3s ease;
+    }
+    .coupon button.stamped {
+      background: linear-gradient(135deg, #10B981, #059669);
+      box-shadow: 0 4px 14px rgba(16, 185, 129, 0.5);
+      animation: stampSlam 0.38s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    #coupon-toast {
+      display: none;
+      margin-top: 10px;
+      padding: 10px 14px;
+      background: rgba(16, 65, 48, 0.5);
+      border: 1px solid rgba(52, 211, 153, 0.55);
+      border-radius: 14px;
+      color: #A7F3D0;
+      font-size: 0.86rem;
+      font-weight: 500;
+    }
 
     /* Interactive Scratch-Off Secret Card */
     .scratch-wrap {
@@ -401,17 +543,17 @@
       text-align: center;
     }
     .scratch-secret b {
-      font-family: 'Playfair Display', serif;
+      font-family: Georgia, 'Times New Roman', serif;
       color: #FFD1DC;
-      font-size: 1.05rem;
+      font-size: 1.04rem;
       margin-bottom: 4px;
     }
     .scratch-secret p {
-      font-family: 'Cormorant Garamond', serif;
+      font-family: Georgia, 'Times New Roman', serif;
       font-style: italic;
-      font-size: 1.06rem;
+      font-size: 0.96rem;
       color: #FFE4E6;
-      line-height: 1.35;
+      line-height: 1.38;
     }
     #scratch-canvas {
       position: absolute;
@@ -434,34 +576,78 @@
       font-size: 0.94rem;
     }
     .letter-greeting {
-      font-family: 'Playfair Display', serif;
+      font-family: Georgia, 'Times New Roman', serif;
       font-style: italic;
       font-weight: 700;
-      font-size: 1.32rem;
+      font-size: 1.28rem;
       color: #FFD1DC;
     }
     .poem-verse {
-      font-family: 'Cormorant Garamond', serif;
+      font-family: Georgia, 'Times New Roman', serif;
       font-style: italic;
       font-weight: 600;
-      font-size: 1.12rem;
+      font-size: 1.02rem;
       color: #FFE4E6;
       border-left: 2px solid #F43F5E;
       padding-left: 12px;
-      line-height: 1.6;
+      line-height: 1.65;
     }
 
-    /* Proposal & Signature */
+    /* Upgraded Royal Proposal Finale & Vow Card */
+    .proposal-section {
+      border: 1.5px solid rgba(253, 164, 175, 0.45);
+      background: linear-gradient(170deg, rgba(44, 13, 27, 0.85), rgba(22, 6, 14, 0.88));
+    }
+    .proposal-section.accepted {
+      animation: royalGlow 2.8s ease-in-out infinite;
+    }
     .btn-group { position: relative; height: 90px; display: flex; justify-content: center; align-items: center; gap: 20px; margin-top: 12px; }
     #no-btn { background: #3F2E35; border: 1px solid rgba(255, 255, 255, 0.15); position: relative; transition: transform 0.22s ease-out; }
+    #yes-response {
+      display: none;
+      margin-top: 14px;
+      padding: 16px 14px;
+      background: rgba(20, 6, 13, 0.85);
+      border: 1px solid rgba(253, 164, 175, 0.5);
+      border-radius: 18px;
+      box-shadow: inset 0 0 18px rgba(225, 29, 72, 0.25);
+    }
+    .vow-badge {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 1.6px;
+      text-transform: uppercase;
+      color: #FDA4AF;
+      background: rgba(225, 29, 72, 0.22);
+      border: 1px solid rgba(253, 164, 175, 0.4);
+      padding: 4px 12px;
+      border-radius: 20px;
+      margin-bottom: 8px;
+    }
+    .vow-title {
+      font-family: Georgia, 'Times New Roman', serif;
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: #FFD1DC;
+      margin-bottom: 4px;
+    }
+    .vow-sub {
+      font-family: Georgia, 'Times New Roman', serif;
+      font-style: italic;
+      font-weight: 600;
+      font-size: 1.04rem;
+      color: #FFE4E6;
+      line-height: 1.45;
+    }
     .signature {
       text-align: right;
       padding-right: 12px;
-      font-family: 'Playfair Display', serif;
+      font-family: Georgia, 'Times New Roman', serif;
       font-style: italic;
       font-weight: 700;
       color: #FFD1DC;
-      font-size: 1.32rem;
+      font-size: 1.3rem;
       letter-spacing: 1.5px;
       margin: 10px 0 30px;
       text-shadow: 0 0 14px rgba(225, 29, 72, 0.9), 0 0 26px rgba(253, 164, 175, 0.55);
@@ -486,15 +672,19 @@
   <div id="lock-screen">
     <div class="lock-card">
       <div class="lock-badge">✦ March 1 • Forever Begins ✦</div>
-      <div class="lock-avatar-wrap">
+      <div class="lock-avatar-wrap" id="lock-avatar-box">
         <div class="lock-halo"></div>
         <img src="Bear-lock.gif" alt="Sleeping Bears" />
       </div>
       <div class="lock-title">A Private World For Two</div>
-      <p class="lock-sub">Only the girl who owns my heart holds the 4-digit key to enter... 🗝️🌹</p>
-      <input type="password" id="pass-input" inputmode="numeric" maxlength="4" placeholder="• • • •" onkeydown="if(event.key==='Enter')unlockSite();" />
+      <div class="lock-whisper">Made exclusively for my Bubu Darling 🌹</div>
+      <p class="lock-sub">Only the girl who owns my heart holds the 4-digit key to enter... 🗝️</p>
+      <input type="password" id="pass-input" inputmode="numeric" maxlength="4" placeholder="• • • •" oninput="checkAutoUnlock(this)" onkeydown="if(event.key==='Enter')unlockSite();" />
       <br>
       <button type="button" class="btn" onclick="unlockSite()">Unlock My Heart 🗝️✨</button>
+      <br>
+      <button type="button" class="hint-toggle" onclick="toggleHint()">Need a hint? 💭</button>
+      <p id="hint-text">Format: DDMM — the day our story began ❤️</p>
       <p id="error-msg">Wrong key, my love... think of our special day 😘❤️</p>
     </div>
   </div>
@@ -532,18 +722,21 @@
 
       <div style="margin-top:18px;padding-top:16px;border-top:1px solid rgba(253,164,175,0.22);">
         <button type="button" class="btn" style="font-size:0.88rem;padding:10px 20px;" onclick="nextReason()">Tap for a Reason I Love You 🦋</button>
-        <p id="r-box" style="display:none;margin-top:12px;padding:12px 14px;background:rgba(20,7,13,0.85);border-radius:14px;border:1px solid #F43F5E;color:#FFD1DC;font-family:'Cormorant Garamond',serif;font-style:italic;font-weight:600;font-size:1.1rem;"></p>
+        <p id="r-box" style="display:none;margin-top:12px;padding:12px 14px;background:rgba(20,7,13,0.85);border-radius:14px;border:1px solid #F43F5E;color:#FFD1DC;font-family:Georgia,'Times New Roman',serif;font-style:italic;font-weight:600;font-size:1.02rem;"></p>
       </div>
     </section>
 
     <!-- 3. Our Little Story & Timeline Cards -->
     <section>
       <h2>Our Little Story 📖💞</h2>
-      <img src="ai-pic-1.jpg" alt="Our AI Photo 1" class="ai-photo" style="cursor:pointer;" onclick="window.tc=(window.tc||0)+1;if(window.tc===3){document.getElementById('pic-secret').style.display='block';}" />
-      <p id="pic-secret" style="display:none;margin:10px 0;padding:10px;background:rgba(42,15,28,0.9);border:1px dashed #FDA4AF;border-radius:12px;color:#FDA4AF;font-size:0.88rem;">
+      <div class="photo-wrap">
+        <img src="ai-pic-1.jpg" id="beach-photo" alt="Our AI Photo 1" class="ai-photo" style="cursor:pointer;" onclick="handlePhotoTap(this)" />
+        <div id="tap-pill"></div>
+      </div>
+      <p id="pic-secret" style="display:none;margin:10px 0;padding:10px;background:rgba(42,15,28,0.9);border:1px dashed #FDA4AF;border-radius:12px;color:#FDA4AF;font-size:0.88rem;animation:textFade 0.4s ease;">
         <b>🤫 Secret Unlocked:</b> Counting down the days until this beach photo becomes real life. 🇮🇳✈️🇭🇰❤️
       </p>
-      <p class="subtitle-italic" style="font-size:1.05rem; margin-bottom:14px;">"I love how you stand behind me because it shows you trust me to protect you forever." 🛡️❤️</p>
+      <p class="subtitle-italic" style="font-size:1rem; margin-bottom:14px;">"I love how you stand behind me because it shows you trust me to protect you forever." 🛡️❤️</p>
 
       <div class="timeline-item">
         <h3>March 1 – Day One 🌟</h3>
@@ -594,28 +787,29 @@
       </div>
     </section>
 
-    <!-- 5. Redeemable Coupons -->
+    <!-- 5. Upgraded Ticket Coupons -->
     <section>
       <h2>Your Anniversary Coupons 🎟️🎁</h2>
       <img src="Bear-eat.gif" alt="Eating Bears" class="bear-gif" />
       <div class="coupon">
-        <div><b>🍟 Free Food Stealing Pass</b><br><small>Eat 70% of my plate with zero complaints.</small></div>
+        <div><b>🍟 Free Food Stealing Pass</b><small>Eat 70% of my plate with zero complaints.</small></div>
         <button type="button" onclick="claimCoupon(this)">Claim</button>
       </div>
       <div class="coupon">
-        <div><b>🫂 Tight Hug &amp; Kiss</b><br><small>Unlimited uses whenever you miss my touch.</small></div>
+        <div><b>🫂 Tight Hug &amp; Kiss</b><small>Unlimited uses whenever you miss my touch.</small></div>
         <button type="button" onclick="claimCoupon(this)">Claim</button>
       </div>
       <div class="coupon">
-        <div><b>🛌 No-Work Nap Day</b><br><small>You rest like a queen while I handle everything.</small></div>
+        <div><b>🛌 No-Work Nap Day</b><small>You rest like a queen while I handle everything.</small></div>
         <button type="button" onclick="claimCoupon(this)">Claim</button>
       </div>
+      <div id="coupon-toast">✅ Ticket stamped! Screenshot your claimed pass &amp; send it to me 😘❤️</div>
     </section>
 
     <!-- 6. Finger-Rub Scratch-Off Secret Card -->
     <section>
       <h2>Secret Scratch Card 🪙✨</h2>
-      <p class="subtitle-italic" style="font-size:1.02rem;">Rub the rose-gold card with your finger to reveal your hidden promise...</p>
+      <p class="subtitle-italic" style="font-size:0.98rem;">Rub the rose-gold card with your finger to reveal your hidden promise...</p>
       <div class="scratch-wrap">
         <div class="scratch-secret">
           <b>👑 Royal Future Promise ✈️</b>
@@ -638,19 +832,23 @@ Every beat inside my chest calls out your name,<br>
 Without your SWEET SMILE, nothing feels the same.. 🌸💜<br>
 Hold onto my heart and I'll never let U go,<br>
 I LOVE YOU much deeper than words can ever show.. 😉💗🌹</p><br>
-        <p style="color:#FDA4AF;font-family:'Playfair Display',serif;"><b>Happy 1st Anniversary. My whole heart belongs only to you. 🫀🔒♾️</b></p>
+        <p style="color:#FDA4AF;font-family:Georgia,'Times New Roman',serif;"><b>Happy 1st Anniversary. My whole heart belongs only to you. 🫀🔒♾️</b></p>
       </div>
     </section>
 
-    <!-- 8. Royal Proposal -->
-    <section>
+    <!-- 8. Upgraded Rhyming Royal Proposal Finale -->
+    <section class="proposal-section" id="proposal-card">
       <img src="Bear-kiss.gif" alt="Kissing Bears" class="bear-gif" />
-      <h2>Will YOU be my PRINCESS FOREVER? 👑💍❤️</h2>
-      <div class="btn-group">
+      <h2>From March 1st today to the end of time...<br>Will YOU be my QUEEN &amp; forever MINE? 👑💍❤️</h2>
+      <div class="btn-group" id="proposal-btns">
         <button type="button" class="btn" id="yes-btn" onclick="triggerProposal()">YES! 🥰</button>
         <button type="button" class="btn" id="no-btn" onmouseover="dodgeNo(this)" onclick="dodgeNo(this)">No 😜</button>
       </div>
-      <p id="yes-response" style="display:none; color:#FFD1DC; font-family:'Cormorant Garamond',serif; font-style:italic; font-weight:600; font-size:1.18rem; margin-top:15px;">I knew it! Locked in forever, no refunds! 🔒❤️😘</p>
+      <div id="yes-response">
+        <div class="vow-badge">✦ Official Royal Vow • Sealed ✦</div>
+        <div class="vow-title">Locked In Forever, No Refunds! 🔒👑</div>
+        <div class="vow-sub">"My Bubu Darling, from March 1 to eternity—my heart, my protection, and my love belong only to you." ❤️♾️😘</div>
+      </div>
     </section>
 
     <p class="signature">~ K♡F.. 🌹</p>
@@ -658,6 +856,8 @@ I LOVE YOU much deeper than words can ever show.. 😉💗🌹</p><br>
   </div>
 
   <script>
+    var isUnlocked = false;
+
     // Spawn Floating Romantic Hearts & Sparkles in Background
     (function initParticles() {
       var container = document.getElementById('ambient-particles');
@@ -674,11 +874,67 @@ I LOVE YOU much deeper than words can ever show.. 😉💗🌹</p><br>
       }
     })();
 
+    // Subtle Heart Sparkle on Background Touch/Tap
+    document.addEventListener('pointerdown', function(e) {
+      if (e.target.closest('button, input, canvas, .flip-card, #beach-photo')) return;
+      var s = document.createElement('span');
+      s.className = 'tap-spark';
+      var sparks = ['❤️', '✨', '💖'];
+      s.innerText = sparks[Math.floor(Math.random() * sparks.length)];
+      s.style.left = e.clientX + 'px';
+      s.style.top = e.clientY + 'px';
+      document.body.appendChild(s);
+      setTimeout(function() { if (s.parentNode) s.parentNode.removeChild(s); }, 860);
+    });
+
+    // Helper: Radial Emoji Burst from any Element
+    function burstFromElement(el, icons, count, maxDist) {
+      var rect = el.getBoundingClientRect();
+      var cx = rect.left + rect.width / 2;
+      var cy = rect.top + rect.height / 2;
+      for (var i = 0; i < count; i++) {
+        var b = document.createElement('span');
+        b.innerText = icons[i % icons.length];
+        var angle = (Math.PI * 2 * i) / count;
+        var dist = (maxDist * 0.55) + Math.random() * (maxDist * 0.55);
+        var bx = Math.cos(angle) * dist + 'px';
+        var by = Math.sin(angle) * dist + 'px';
+        b.style.cssText = 'position:fixed;left:' + cx + 'px;top:' + cy + 'px;font-size:' + (15 + Math.random() * 9) + 'px;z-index:10000;pointer-events:none;--bx:' + bx + ';--by:' + by + ';animation:burstOut 0.78s ease-out forwards;';
+        document.body.appendChild(b);
+        (function(node) {
+          setTimeout(function() { if (node.parentNode) node.parentNode.removeChild(node); }, 820);
+        })(b);
+      }
+    }
+
+    // Hint Toggle on Lock Screen
+    function toggleHint() {
+      var h = document.getElementById('hint-text');
+      if (h.style.display === 'block') {
+        h.style.display = 'none';
+      } else {
+        h.style.display = 'block';
+        h.style.animation = 'none';
+        void h.offsetHeight;
+        h.style.animation = 'textFade 0.35s ease';
+      }
+    }
+
+    // Auto-Unlock Check on 4th Digit
+    function checkAutoUnlock(input) {
+      if (input.value.trim().length === 4) {
+        unlockSite();
+      }
+    }
+
     // Unlock Screen with Auto-Reset & Shake on Wrong Code
     function unlockSite() {
+      if (isUnlocked) return;
       var input = document.getElementById('pass-input');
       var v = input.value.trim();
       if (v === '0103' || v === '103') {
+        isUnlocked = true;
+        burstFromElement(document.getElementById('lock-avatar-box'), ['❤️', '💖', '✨', '🌹', '👑'], 14, 130);
         var lock = document.getElementById('lock-screen');
         lock.classList.add('unlocking');
         var audio = document.getElementById('bg-music');
@@ -705,6 +961,27 @@ I LOVE YOU much deeper than words can ever show.. 😉💗🌹</p><br>
         e.style.animation = 'none';
         void e.offsetHeight;
         e.style.animation = 'textFade 0.4s ease';
+      }
+    }
+
+    // Beach Photo 3-Tap Registration & Secret Unlock
+    var photoTaps = 0;
+    function handlePhotoTap(img) {
+      photoTaps++;
+      img.classList.remove('tap-bounce');
+      void img.offsetWidth;
+      img.classList.add('tap-bounce');
+
+      var pill = document.getElementById('tap-pill');
+      if (photoTaps === 1) {
+        pill.innerText = '1/3 • Tap again 👀';
+        pill.style.display = 'block';
+      } else if (photoTaps === 2) {
+        pill.innerText = '2/3 • One more tap! 🤫';
+        pill.style.display = 'block';
+      } else if (photoTaps >= 3) {
+        pill.style.display = 'none';
+        document.getElementById('pic-secret').style.display = 'block';
       }
     }
 
@@ -769,11 +1046,20 @@ I LOVE YOU much deeper than words can ever show.. 😉💗🌹</p><br>
       b.style.display = showBack ? 'block' : 'none';
     }
 
-    // Coupon Claim (Clean Screenshot Prompt, No Clipboard Copy)
+    // Upgraded Ticket Coupon Claim with Stamp & Mini Burst
     function claimCoupon(btn) {
+      if (btn.classList.contains('stamped')) return;
+      var card = btn.closest('.coupon');
+      card.classList.add('claimed');
       btn.innerText = 'Claimed! ✅';
-      btn.style.background = '#10B981';
-      alert('Coupon claimed! Send me a screenshot 😘❤️');
+      btn.classList.add('stamped');
+      burstFromElement(btn, ['🎟️', '✨', '❤️', '💖'], 10, 80);
+
+      var toast = document.getElementById('coupon-toast');
+      toast.style.display = 'block';
+      toast.style.animation = 'none';
+      void toast.offsetHeight;
+      toast.style.animation = 'textFade 0.35s ease';
     }
 
     // Interactive Scratch-Off Canvas
@@ -793,7 +1079,7 @@ I LOVE YOU much deeper than words can ever show.. 😉💗🌹</p><br>
       ctx.fillRect(0, 0, canvas.width, canvas.height);
 
       ctx.fillStyle = '#1F0712';
-      ctx.font = 'bold 16px Poppins, sans-serif';
+      ctx.font = 'bold 15px sans-serif';
       ctx.textAlign = 'center';
       ctx.textBaseline = 'middle';
       ctx.fillText('✨ Rub Here With Your Finger ✨', canvas.width / 2, canvas.height / 2);
@@ -836,16 +1122,27 @@ I LOVE YOU much deeper than words can ever show.. 😉💗🌹</p><br>
       btn.style.transform = 'translate(' + x + 'px,' + y + 'px)';
     }
 
+    // Upgraded Proposal Celebration + Sealed Royal Vow Card
     function triggerProposal() {
-      document.getElementById('yes-response').style.display = 'block';
-      document.getElementById('no-btn').style.display = 'none';
+      var card = document.getElementById('proposal-card');
+      card.classList.add('accepted');
+      document.getElementById('proposal-btns').style.display = 'none';
 
-      var emojis = ['❤️', '💖', '🌹', '✨', '👑'];
-      for (var i = 0; i < 45; i++) {
+      var res = document.getElementById('yes-response');
+      res.style.display = 'block';
+      res.style.animation = 'none';
+      void res.offsetHeight;
+      res.style.animation = 'textFade 0.5s ease';
+
+      burstFromElement(card, ['💍', '👑', '❤️', '💖', '🌹', '✨'], 18, 150);
+
+      var emojis = ['❤️', '💖', '🌹', '✨', '👑', '💍'];
+      for (var i = 0; i < 65; i++) {
         var h = document.createElement('div');
-        h.innerText = emojis[i % 5];
-        var dur = (2.5 + Math.random() * 2).toFixed(2);
-        h.style.cssText = 'position:fixed;top:-35px;left:' + (Math.random() * 96) + 'vw;font-size:' + (20 + Math.random() * 18) + 'px;z-index:9999;pointer-events:none;transition:transform ' + dur + 's linear,opacity ' + dur + 's ease-in;';
+        h.innerText = emojis[i % 6];
+        var dur = (2.6 + Math.random() * 2.2).toFixed(2);
+        var delay = (Math.random() * 0.45).toFixed(2);
+        h.style.cssText = 'position:fixed;top:-35px;left:' + (Math.random() * 96) + 'vw;font-size:' + (20 + Math.random() * 18) + 'px;z-index:9999;pointer-events:none;transition:transform ' + dur + 's linear ' + delay + 's,opacity ' + dur + 's ease-in ' + delay + 's;';
         document.body.appendChild(h);
         (function(el) {
           setTimeout(function() {
@@ -854,7 +1151,7 @@ I LOVE YOU much deeper than words can ever show.. 😉💗🌹</p><br>
           }, 50);
           setTimeout(function() {
             if (el.parentNode) el.parentNode.removeChild(el);
-          }, 4600);
+          }, 5200);
         })(h);
       }
     }
