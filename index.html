@@ -369,34 +369,11 @@
     .flip-card img { width: 65px; border-radius: 12px; }
     .card-back { display: none; font-size: 0.88rem; color: #FFF; line-height: 1.45; }
 
-    /* Coupons & Discord Auto-Copy Banner */
+    /* Coupons */
     .coupon { background: rgba(42, 15, 28, 0.85); border: 1px dashed #FDA4AF; border-radius: 16px; padding: 13px; margin-bottom: 12px; display: flex; justify-content: space-between; align-items: center; text-align: left; }
     .coupon b { font-family: 'Playfair Display', serif; font-size: 0.98rem; color: #FFD1DC; }
     .coupon small { color: #F3D5E0; font-size: 0.82rem; }
     .coupon button { background: linear-gradient(135deg, #E11D48, #BE123C); color: #FFF; border: none; padding: 8px 14px; border-radius: 12px; font-weight: 600; margin-left: 8px; cursor: pointer; white-space: nowrap; transition: background 0.3s ease; }
-
-    .discord-toast {
-      display: none;
-      margin-top: 12px;
-      padding: 12px 14px;
-      background: rgba(88, 101, 242, 0.22);
-      border: 1px solid rgba(129, 140, 248, 0.65);
-      border-radius: 14px;
-      text-align: center;
-      animation: textFade 0.35s ease;
-    }
-    .discord-toast p { font-size: 0.86rem; color: #E0E7FF; margin-bottom: 8px; }
-    .discord-btn {
-      display: inline-block;
-      background: #5865F2;
-      color: #FFF;
-      text-decoration: none;
-      font-size: 0.84rem;
-      font-weight: 600;
-      padding: 7px 16px;
-      border-radius: 20px;
-      box-shadow: 0 4px 12px rgba(88, 101, 242, 0.45);
-    }
 
     /* Interactive Scratch-Off Secret Card */
     .scratch-wrap {
@@ -617,26 +594,21 @@
       </div>
     </section>
 
-    <!-- 5. Redeemable Coupons with One-Tap Discord Auto-Copy -->
+    <!-- 5. Redeemable Coupons -->
     <section>
       <h2>Your Anniversary Coupons 🎟️🎁</h2>
       <img src="Bear-eat.gif" alt="Eating Bears" class="bear-gif" />
       <div class="coupon">
         <div><b>🍟 Free Food Stealing Pass</b><br><small>Eat 70% of my plate with zero complaints.</small></div>
-        <button type="button" onclick="claimCoupon(this, '🍟 Free Food Stealing Pass')">Claim</button>
+        <button type="button" onclick="claimCoupon(this)">Claim</button>
       </div>
       <div class="coupon">
         <div><b>🫂 Tight Hug &amp; Kiss</b><br><small>Unlimited uses whenever you miss my touch.</small></div>
-        <button type="button" onclick="claimCoupon(this, '🫂 Tight Hug & Kiss')">Claim</button>
+        <button type="button" onclick="claimCoupon(this)">Claim</button>
       </div>
       <div class="coupon">
         <div><b>🛌 No-Work Nap Day</b><br><small>You rest like a queen while I handle everything.</small></div>
-        <button type="button" onclick="claimCoupon(this, '🛌 No-Work Nap Day')">Claim</button>
-      </div>
-
-      <div id="coupon-discord-toast" class="discord-toast">
-        <p id="coupon-discord-msg">✅ Copied to clipboard! Paste it in our Discord DM 😘💬</p>
-        <a href="https://discord.com/channels/@me" target="_blank" rel="noopener" class="discord-btn">Open Discord &amp; Paste 💬</a>
+        <button type="button" onclick="claimCoupon(this)">Claim</button>
       </div>
     </section>
 
@@ -670,7 +642,7 @@ I LOVE YOU much deeper than words can ever show.. 😉💗🌹</p><br>
       </div>
     </section>
 
-    <!-- 8. Royal Proposal with Discord Auto-Copy -->
+    <!-- 8. Royal Proposal -->
     <section>
       <img src="Bear-kiss.gif" alt="Kissing Bears" class="bear-gif" />
       <h2>Will YOU be my PRINCESS FOREVER? 👑💍❤️</h2>
@@ -679,10 +651,6 @@ I LOVE YOU much deeper than words can ever show.. 😉💗🌹</p><br>
         <button type="button" class="btn" id="no-btn" onmouseover="dodgeNo(this)" onclick="dodgeNo(this)">No 😜</button>
       </div>
       <p id="yes-response" style="display:none; color:#FFD1DC; font-family:'Cormorant Garamond',serif; font-style:italic; font-weight:600; font-size:1.18rem; margin-top:15px;">I knew it! Locked in forever, no refunds! 🔒❤️😘</p>
-      <div id="proposal-discord-toast" class="discord-toast">
-        <p>📋 Copied <b>"YES! I'll be your PRINCESS FOREVER! 👑💍❤️"</b> — paste it in our Discord chat!</p>
-        <a href="https://discord.com/channels/@me" target="_blank" rel="noopener" class="discord-btn">Send Answer on Discord 💬❤️</a>
-      </div>
     </section>
 
     <p class="signature">~ K♡F.. 🌹</p>
@@ -705,20 +673,6 @@ I LOVE YOU much deeper than words can ever show.. 😉💗🌹</p><br>
         container.appendChild(p);
       }
     })();
-
-    // Clipboard Helper for Discord
-    function copyToClipboard(text) {
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(text).catch(function() {});
-      } else {
-        var ta = document.createElement('textarea');
-        ta.value = text;
-        document.body.appendChild(ta);
-        ta.select();
-        document.execCommand('copy');
-        document.body.removeChild(ta);
-      }
-    }
 
     // Unlock Screen with Auto-Reset & Shake on Wrong Code
     function unlockSite() {
@@ -815,15 +769,11 @@ I LOVE YOU much deeper than words can ever show.. 😉💗🌹</p><br>
       b.style.display = showBack ? 'block' : 'none';
     }
 
-    // Coupon Claim with Discord Auto-Copy
-    function claimCoupon(btn, title) {
+    // Coupon Claim (Clean Screenshot Prompt, No Clipboard Copy)
+    function claimCoupon(btn) {
       btn.innerText = 'Claimed! ✅';
       btn.style.background = '#10B981';
-      var discordText = '**🎟️ ANNIVERSARY COUPON CLAIMED:** ' + title + ' 😘❤️ (No expiry!)';
-      copyToClipboard(discordText);
-      var toast = document.getElementById('coupon-discord-toast');
-      document.getElementById('coupon-discord-msg').innerHTML = '✅ Copied <b>' + title + '</b>! Paste it in our Discord DM 😘💬';
-      toast.style.display = 'block';
+      alert('Coupon claimed! Send me a screenshot 😘❤️');
     }
 
     // Interactive Scratch-Off Canvas
@@ -889,8 +839,6 @@ I LOVE YOU much deeper than words can ever show.. 😉💗🌹</p><br>
     function triggerProposal() {
       document.getElementById('yes-response').style.display = 'block';
       document.getElementById('no-btn').style.display = 'none';
-      copyToClipboard('**👑 YES!!** I will be your PRINCESS FOREVER! Locked in with no refunds! 🔒❤️😘');
-      document.getElementById('proposal-discord-toast').style.display = 'block';
 
       var emojis = ['❤️', '💖', '🌹', '✨', '👑'];
       for (var i = 0; i < 45; i++) {
