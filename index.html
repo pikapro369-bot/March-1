@@ -101,6 +101,12 @@
       0%, 100% { transform: scale(1); box-shadow: 0 0 24px rgba(225,29,72,0.55), 0 0 8px #FDA4AF; }
       50% { transform: scale(1.05); box-shadow: 0 0 42px rgba(244,63,94,0.95), 0 0 16px #FFF; }
     }
+    @keyframes heartbeatPulse {
+      0%, 100% { transform: scale(1); }
+      25% { transform: scale(1.22); }
+      45% { transform: scale(1); }
+      65% { transform: scale(1.16); }
+    }
     @keyframes shakeBox {
       0%, 100% { transform: translateX(0); }
       20% { transform: translateX(-10px); }
@@ -317,6 +323,40 @@
     .time-box span { display: block; font-family: 'Playfair Display', serif; font-size: 1.4rem; font-weight: 700; color: #FDA4AF; }
     .time-box small { font-size: 0.75rem; color: #F3D5E0; text-transform: uppercase; letter-spacing: 0.5px; }
 
+    /* Dual Time-Zone Bridge (India <-> Hong Kong) */
+    .dual-clock-card {
+      margin-top: 16px;
+      background: rgba(20, 7, 13, 0.82);
+      border: 1px solid rgba(253, 164, 175, 0.3);
+      border-radius: 16px;
+      padding: 12px 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+    .tz-col { flex: 1; text-align: center; }
+    .tz-label { font-size: 0.74rem; color: #FDA4AF; font-weight: 600; letter-spacing: 0.4px; }
+    .tz-time { font-family: 'Playfair Display', serif; font-size: 1.08rem; font-weight: 700; color: #FFF0F5; margin-top: 2px; }
+    .tz-bridge {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 0 4px;
+    }
+    .tz-heart {
+      font-size: 1.15rem;
+      display: inline-block;
+      animation: heartbeatPulse 1.6s ease-in-out infinite;
+    }
+    .tz-km {
+      font-size: 0.68rem;
+      color: #FBCFE8;
+      margin-top: 2px;
+      white-space: nowrap;
+    }
+
     /* Timeline Cards */
     .timeline-item { background: rgba(20, 7, 13, 0.8); border-left: 3px solid #F43F5E; border-radius: 0 14px 14px 0; padding: 12px 15px; margin-bottom: 12px; text-align: left; box-shadow: 0 4px 14px rgba(0, 0, 0, 0.4); }
     .timeline-item p { font-size: 0.9rem; color: #F3D5E0; }
@@ -329,11 +369,82 @@
     .flip-card img { width: 65px; border-radius: 12px; }
     .card-back { display: none; font-size: 0.88rem; color: #FFF; line-height: 1.45; }
 
-    /* Coupons */
+    /* Coupons & Discord Auto-Copy Banner */
     .coupon { background: rgba(42, 15, 28, 0.85); border: 1px dashed #FDA4AF; border-radius: 16px; padding: 13px; margin-bottom: 12px; display: flex; justify-content: space-between; align-items: center; text-align: left; }
     .coupon b { font-family: 'Playfair Display', serif; font-size: 0.98rem; color: #FFD1DC; }
     .coupon small { color: #F3D5E0; font-size: 0.82rem; }
     .coupon button { background: linear-gradient(135deg, #E11D48, #BE123C); color: #FFF; border: none; padding: 8px 14px; border-radius: 12px; font-weight: 600; margin-left: 8px; cursor: pointer; white-space: nowrap; transition: background 0.3s ease; }
+
+    .discord-toast {
+      display: none;
+      margin-top: 12px;
+      padding: 12px 14px;
+      background: rgba(88, 101, 242, 0.22);
+      border: 1px solid rgba(129, 140, 248, 0.65);
+      border-radius: 14px;
+      text-align: center;
+      animation: textFade 0.35s ease;
+    }
+    .discord-toast p { font-size: 0.86rem; color: #E0E7FF; margin-bottom: 8px; }
+    .discord-btn {
+      display: inline-block;
+      background: #5865F2;
+      color: #FFF;
+      text-decoration: none;
+      font-size: 0.84rem;
+      font-weight: 600;
+      padding: 7px 16px;
+      border-radius: 20px;
+      box-shadow: 0 4px 12px rgba(88, 101, 242, 0.45);
+    }
+
+    /* Interactive Scratch-Off Secret Card */
+    .scratch-wrap {
+      position: relative;
+      width: 100%;
+      max-width: 340px;
+      height: 135px;
+      margin: 14px auto 6px;
+      border-radius: 18px;
+      overflow: hidden;
+      border: 1.5px solid #FDA4AF;
+      box-shadow: 0 8px 22px rgba(225, 29, 72, 0.35);
+      user-select: none;
+      -webkit-user-select: none;
+    }
+    .scratch-secret {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, #2A0A18, #16050D);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+      text-align: center;
+    }
+    .scratch-secret b {
+      font-family: 'Playfair Display', serif;
+      color: #FFD1DC;
+      font-size: 1.05rem;
+      margin-bottom: 4px;
+    }
+    .scratch-secret p {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 1.06rem;
+      color: #FFE4E6;
+      line-height: 1.35;
+    }
+    #scratch-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      cursor: grab;
+      touch-action: none;
+      transition: opacity 0.6s ease;
+    }
 
     /* Love Letter & Poem */
     .letter-text {
@@ -414,6 +525,7 @@
   <!-- Main Content -->
   <div id="main-content">
 
+    <!-- 2. Hero, Timer & India <-> Hong Kong Live Dual Clock -->
     <section>
       <img src="Bear-hug.gif" alt="Hugging Bears" class="bear-gif" />
       <h1>Happy 1st Anniversary 🥂❤️</h1>
@@ -425,12 +537,29 @@
         <div class="time-box"><span id="seconds">00</span><small>Secs</small></div>
       </div>
 
-      <div style="margin-top:20px;padding-top:16px;border-top:1px solid rgba(253,164,175,0.22);">
+      <!-- India <-> Hong Kong Live Dual Clock -->
+      <div class="dual-clock-card">
+        <div class="tz-col">
+          <div class="tz-label">🇮🇳 India (Me)</div>
+          <div class="tz-time" id="ist-time">--:--</div>
+        </div>
+        <div class="tz-bridge">
+          <span class="tz-heart">❤️</span>
+          <span class="tz-km">4,300 km • 1 Heart</span>
+        </div>
+        <div class="tz-col">
+          <div class="tz-label">🇭🇰 Hong Kong (You)</div>
+          <div class="tz-time" id="hkt-time">--:--</div>
+        </div>
+      </div>
+
+      <div style="margin-top:18px;padding-top:16px;border-top:1px solid rgba(253,164,175,0.22);">
         <button type="button" class="btn" style="font-size:0.88rem;padding:10px 20px;" onclick="nextReason()">Tap for a Reason I Love You 🦋</button>
         <p id="r-box" style="display:none;margin-top:12px;padding:12px 14px;background:rgba(20,7,13,0.85);border-radius:14px;border:1px solid #F43F5E;color:#FFD1DC;font-family:'Cormorant Garamond',serif;font-style:italic;font-weight:600;font-size:1.1rem;"></p>
       </div>
     </section>
 
+    <!-- 3. Our Little Story & Timeline Cards -->
     <section>
       <h2>Our Little Story 📖💞</h2>
       <img src="ai-pic-1.jpg" alt="Our AI Photo 1" class="ai-photo" style="cursor:pointer;" onclick="window.tc=(window.tc||0)+1;if(window.tc===3){document.getElementById('pic-secret').style.display='block';}" />
@@ -453,6 +582,7 @@
       </div>
     </section>
 
+    <!-- 4. Interactive 3D Flip Cards -->
     <section>
       <h2>Tap Each Card to Read 🃏✨</h2>
       <div class="card-grid">
@@ -487,23 +617,43 @@
       </div>
     </section>
 
+    <!-- 5. Redeemable Coupons with One-Tap Discord Auto-Copy -->
     <section>
       <h2>Your Anniversary Coupons 🎟️🎁</h2>
       <img src="Bear-eat.gif" alt="Eating Bears" class="bear-gif" />
       <div class="coupon">
         <div><b>🍟 Free Food Stealing Pass</b><br><small>Eat 70% of my plate with zero complaints.</small></div>
-        <button type="button" onclick="claimCoupon(this)">Claim</button>
+        <button type="button" onclick="claimCoupon(this, '🍟 Free Food Stealing Pass')">Claim</button>
       </div>
       <div class="coupon">
         <div><b>🫂 Tight Hug &amp; Kiss</b><br><small>Unlimited uses whenever you miss my touch.</small></div>
-        <button type="button" onclick="claimCoupon(this)">Claim</button>
+        <button type="button" onclick="claimCoupon(this, '🫂 Tight Hug & Kiss')">Claim</button>
       </div>
       <div class="coupon">
         <div><b>🛌 No-Work Nap Day</b><br><small>You rest like a queen while I handle everything.</small></div>
-        <button type="button" onclick="claimCoupon(this)">Claim</button>
+        <button type="button" onclick="claimCoupon(this, '🛌 No-Work Nap Day')">Claim</button>
+      </div>
+
+      <div id="coupon-discord-toast" class="discord-toast">
+        <p id="coupon-discord-msg">✅ Copied to clipboard! Paste it in our Discord DM 😘💬</p>
+        <a href="https://discord.com/channels/@me" target="_blank" rel="noopener" class="discord-btn">Open Discord &amp; Paste 💬</a>
       </div>
     </section>
 
+    <!-- 6. Finger-Rub Scratch-Off Secret Card -->
+    <section>
+      <h2>Secret Scratch Card 🪙✨</h2>
+      <p class="subtitle-italic" style="font-size:1.02rem;">Rub the rose-gold card with your finger to reveal your hidden promise...</p>
+      <div class="scratch-wrap">
+        <div class="scratch-secret">
+          <b>👑 Royal Future Promise ✈️</b>
+          <p>"No matter how many miles stand between India &amp; Hong Kong today, I promise to close the distance and hold your hand for real." 🇮🇳❤️🇭🇰</p>
+        </div>
+        <canvas id="scratch-canvas"></canvas>
+      </div>
+    </section>
+
+    <!-- 7. Love Letter & Butterfly Poem -->
     <section>
       <h2>For My Tiny Queen 💌🔥</h2>
       <img src="ai-pic-2.jpg" alt="Our AI Photo 2" class="ai-photo" />
@@ -520,6 +670,7 @@ I LOVE YOU much deeper than words can ever show.. 😉💗🌹</p><br>
       </div>
     </section>
 
+    <!-- 8. Royal Proposal with Discord Auto-Copy -->
     <section>
       <img src="Bear-kiss.gif" alt="Kissing Bears" class="bear-gif" />
       <h2>Will YOU be my PRINCESS FOREVER? 👑💍❤️</h2>
@@ -528,6 +679,10 @@ I LOVE YOU much deeper than words can ever show.. 😉💗🌹</p><br>
         <button type="button" class="btn" id="no-btn" onmouseover="dodgeNo(this)" onclick="dodgeNo(this)">No 😜</button>
       </div>
       <p id="yes-response" style="display:none; color:#FFD1DC; font-family:'Cormorant Garamond',serif; font-style:italic; font-weight:600; font-size:1.18rem; margin-top:15px;">I knew it! Locked in forever, no refunds! 🔒❤️😘</p>
+      <div id="proposal-discord-toast" class="discord-toast">
+        <p>📋 Copied <b>"YES! I'll be your PRINCESS FOREVER! 👑💍❤️"</b> — paste it in our Discord chat!</p>
+        <a href="https://discord.com/channels/@me" target="_blank" rel="noopener" class="discord-btn">Send Answer on Discord 💬❤️</a>
+      </div>
     </section>
 
     <p class="signature">~ K♡F.. 🌹</p>
@@ -551,6 +706,20 @@ I LOVE YOU much deeper than words can ever show.. 😉💗🌹</p><br>
       }
     })();
 
+    // Clipboard Helper for Discord
+    function copyToClipboard(text) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).catch(function() {});
+      } else {
+        var ta = document.createElement('textarea');
+        ta.value = text;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+      }
+    }
+
     // Unlock Screen with Auto-Reset & Shake on Wrong Code
     function unlockSite() {
       var input = document.getElementById('pass-input');
@@ -568,6 +737,7 @@ I LOVE YOU much deeper than words can ever show.. 😉💗🌹</p><br>
           document.getElementById('music-btn').style.display = 'block';
           updateTimer();
           setInterval(updateTimer, 1000);
+          initScratchCard();
         }, 680);
       } else {
         input.value = '';
@@ -584,12 +754,20 @@ I LOVE YOU much deeper than words can ever show.. 😉💗🌹</p><br>
       }
     }
 
+    // Live Anniversary Counter + India (IST) & Hong Kong (HKT) Dual Clock
     function updateTimer() {
-      var d = Math.abs(Date.now() - 1740767400000);
+      var now = Date.now();
+      var d = Math.abs(now - 1740767400000);
       document.getElementById('days').innerText = Math.floor(d / 86400000);
       document.getElementById('hours').innerText = String(Math.floor((d % 86400000) / 3600000)).padStart(2, '0');
       document.getElementById('minutes').innerText = String(Math.floor((d % 3600000) / 60000)).padStart(2, '0');
       document.getElementById('seconds').innerText = String(Math.floor((d % 60000) / 1000)).padStart(2, '0');
+
+      try {
+        var dt = new Date(now);
+        document.getElementById('ist-time').innerText = dt.toLocaleTimeString('en-US', { timeZone: 'Asia/Kolkata', hour: '2-digit', minute: '2-digit', hour12: true });
+        document.getElementById('hkt-time').innerText = dt.toLocaleTimeString('en-US', { timeZone: 'Asia/Hong_Kong', hour: '2-digit', minute: '2-digit', hour12: true });
+      } catch (err) {}
     }
 
     function toggleMusic() {
@@ -637,10 +815,69 @@ I LOVE YOU much deeper than words can ever show.. 😉💗🌹</p><br>
       b.style.display = showBack ? 'block' : 'none';
     }
 
-    function claimCoupon(btn) {
+    // Coupon Claim with Discord Auto-Copy
+    function claimCoupon(btn, title) {
       btn.innerText = 'Claimed! ✅';
       btn.style.background = '#10B981';
-      alert('Coupon claimed! Send me a screenshot 😘❤️');
+      var discordText = '**🎟️ ANNIVERSARY COUPON CLAIMED:** ' + title + ' 😘❤️ (No expiry!)';
+      copyToClipboard(discordText);
+      var toast = document.getElementById('coupon-discord-toast');
+      document.getElementById('coupon-discord-msg').innerHTML = '✅ Copied <b>' + title + '</b>! Paste it in our Discord DM 😘💬';
+      toast.style.display = 'block';
+    }
+
+    // Interactive Scratch-Off Canvas
+    function initScratchCard() {
+      var canvas = document.getElementById('scratch-canvas');
+      if (!canvas) return;
+      var rect = canvas.parentElement.getBoundingClientRect();
+      canvas.width = rect.width || 320;
+      canvas.height = rect.height || 135;
+      var ctx = canvas.getContext('2d');
+
+      var grad = ctx.createLinearGradient(0, 0, canvas.width, canvas.height);
+      grad.addColorStop(0, '#F43F5E');
+      grad.addColorStop(0.5, '#FDA4AF');
+      grad.addColorStop(1, '#BE123C');
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+      ctx.fillStyle = '#1F0712';
+      ctx.font = 'bold 16px Poppins, sans-serif';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText('✨ Rub Here With Your Finger ✨', canvas.width / 2, canvas.height / 2);
+
+      var isDrawing = false;
+      var strokes = 0;
+      function scratch(e) {
+        if (!isDrawing) return;
+        e.preventDefault();
+        var r = canvas.getBoundingClientRect();
+        var clientX = e.touches ? e.touches[0].clientX : e.clientX;
+        var clientY = e.touches ? e.touches[0].clientY : e.clientY;
+        var x = clientX - r.left;
+        var y = clientY - r.top;
+
+        ctx.globalCompositeOperation = 'destination-out';
+        ctx.beginPath();
+        ctx.arc(x, y, 22, 0, Math.PI * 2);
+        ctx.fill();
+
+        strokes++;
+        if (strokes > 45) {
+          canvas.style.opacity = '0';
+          setTimeout(function() { canvas.style.display = 'none'; }, 600);
+        }
+      }
+
+      canvas.addEventListener('mousedown', function(e) { isDrawing = true; scratch(e); });
+      window.addEventListener('mouseup', function() { isDrawing = false; });
+      canvas.addEventListener('mousemove', scratch);
+
+      canvas.addEventListener('touchstart', function(e) { isDrawing = true; scratch(e); }, { passive: false });
+      canvas.addEventListener('touchend', function() { isDrawing = false; });
+      canvas.addEventListener('touchmove', scratch, { passive: false });
     }
 
     function dodgeNo(btn) {
@@ -652,6 +889,9 @@ I LOVE YOU much deeper than words can ever show.. 😉💗🌹</p><br>
     function triggerProposal() {
       document.getElementById('yes-response').style.display = 'block';
       document.getElementById('no-btn').style.display = 'none';
+      copyToClipboard('**👑 YES!!** I will be your PRINCESS FOREVER! Locked in with no refunds! 🔒❤️😘');
+      document.getElementById('proposal-discord-toast').style.display = 'block';
+
       var emojis = ['❤️', '💖', '🌹', '✨', '👑'];
       for (var i = 0; i < 45; i++) {
         var h = document.createElement('div');
